@@ -20,7 +20,7 @@ Results, diagrams and findings from a THI team project (Oct 2025 – Feb 2026) a
 ## Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
   A[(UrbanIng-V2X<br/>intersection video)] --> B[Frame extraction<br/>3-second clips]
   B --> C[Qwen2-VL-7B<br/>base inference]
   C --> D{Density segmentation}
