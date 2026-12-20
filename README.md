@@ -1,6 +1,6 @@
 # Vision-Language Models for Traffic-Scenario Analysis – Results
 
-Results, diagrams and findings from a THI team project (Oct 2025 – Feb 2026) and the follow-up paper research (Feb – Jul 2026) at **Technische Hochschule Ingolstadt**. We used **Qwen2-VL-7B** to analyse urban intersection video from the **UrbanIng-V2X** cooperative-perception dataset and fine-tuned it with **4-bit QLoRA** to count road users.
+Results, diagrams and findings from a THI team project (Oct 2025 – Feb 2026) and the follow-up paper research (Feb – Jul 2026) at **Technische Hochschule Ingolstadt**. We used **Qwen2-VL-7B** to analyse thermal intersection recordings (ROS 2 rosbags) and fine-tuned it with **4-bit QLoRA** on the **UrbanIng-V2X** cooperative-perception dataset to count road users.
 
 > This repository shares results only. The project code and fine-tuned weights stay private, and the dataset is not redistributed (see [Data & licence](#data--licence)).
 
@@ -21,7 +21,7 @@ Results, diagrams and findings from a THI team project (Oct 2025 – Feb 2026) a
 
 ```mermaid
 flowchart TB
-  A[(UrbanIng-V2X<br/>intersection video)] --> B[Frame extraction<br/>3-second clips]
+  A[(Thermal intersection<br/>recordings, ROS 2)] --> B[Frame extraction<br/>3-second clips]
   B --> C[Qwen2-VL-7B<br/>base inference]
   C --> D{Density segmentation}
   D --> D1[Dense clips<br/>587]
@@ -29,6 +29,7 @@ flowchart TB
   C --> E[Frame-level counting<br/>cars, trucks, vans,<br/>pedestrians, bicycles → CSV]
   E --> F[Error analysis<br/>dense scenes, occlusion,<br/>3D spatial reasoning]
   F --> G[4-bit QLoRA fine-tuning<br/>8 rank / LR ablations]
+  U[(UrbanIng-V2X<br/>image-text pairs)] --> G
   G --> H[Evaluation<br/>MAE + accuracy<br/>270 held-out frames]
   H --> I[Interactive video Q&A<br/>consistency + latency tests]
 ```
